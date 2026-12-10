@@ -1,0 +1,22 @@
+NT42 iOS local integration for Wyatt
+Base: efrwhite/NT42Plus-iOS feature/ios-final-integration-dec4 at b5b8b7c.
+Use fictional data only. This is a local prototype awaiting Xcode and phone testing.
+
+Choose one route:
+1. Open Project/NT4Plus-iOS.xcodeproj directly in Xcode with the iOS 27 SDK. Select a simulator or configure your team for device signing.
+2. To integrate into Git, start with a clean checkout of the base on an approved test repository. From the checkout root run
+   git switch -c feature/ios-local-database-dec4
+   git apply --check /absolute/path/to/NT42.patch
+   git apply /absolute/path/to/NT42.patch
+   git add NT4Plus-iOS
+   git diff --cached --stat
+Substitute the actual patch path. Stop if the check fails and reconcile newer edits. The project automatically includes the Persistence folder. Do not apply the patch to the enclosed Project. Keep database testing on Ved's repository or a separate test repo until cleared for Dr. Baker's repository. Request Ved's review before merging.
+
+Checks to report with device, OS, commit and any errors:
+* Debug scheme > Run > Arguments. Add -NT42Smoke, run and check console for PASS after disposable SQLite reopen. Remove argument afterward.
+* Start on a fresh simulator. Check title, light appearance and installed icon. Register a fictional account. Reject duplicate email, mismatched passwords and incorrect login. Correct login opens Reminders.
+* Complete both check-in steps, checking Back retains answers. Mark vitamin taken. Inspect sample delivery. Send a local chat, open Tips and finish trivia. Correct choices in order are Folate, Protein, Calcium, Water and Carbohydrates. Repeat with a wrong answer.
+* Force quit, reopen and log back in. Verify completion, chat and previous score. Verify another account has separate data. Check vitamin reset next local day and check-in reset after seven days on a disposable simulator.
+* Report results separately from confirming receipt. Test on an iPhone before review.
+
+No backend, real messaging, password recovery, approved privacy document or clinical content is included. Tips preview all sample weeks. Study weeks start at local registration. Existing prototype accounts lack credentials, so register a new fictional account. Store migration, signing, build and device behavior remain unverified. The inherited root README may describe the older UI.
