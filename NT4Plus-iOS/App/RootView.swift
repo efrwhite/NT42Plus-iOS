@@ -3,9 +3,14 @@ import SwiftUI
 enum AuthRoute: Hashable { case login, register }
 
 struct RootView: View {
+    @AppStorage(AppAppearance.storageKey) private var appearanceRawValue = AppAppearance.system.rawValue
     @StateObject private var session = DemoSession()
     @State private var showSplash = true
     @State private var path: [AuthRoute] = []
+
+    private var selectedAppearance: AppAppearance {
+        AppAppearance(rawValue: appearanceRawValue) ?? .system
+    }
 
     var body: some View {
         Group {
@@ -33,7 +38,7 @@ struct RootView: View {
             }
         }
         .environmentObject(session)
-        .preferredColorScheme(.light)
+        .preferredColorScheme(selectedAppearance.colorScheme)
         .alert("Nourish for Two", isPresented: Binding(get: { session.notice != nil }, set: { if !$0 { session.notice = nil } })) {
             Button("OK") { session.notice = nil }
         } message: { Text(session.notice ?? "") }

@@ -42,6 +42,8 @@ struct ProfileView: View {
                     .buttonStyle(.plain)
                 NavigationLink { ProfileInformationView(title: "Contact Study Team", detail: "Study team contact information is not connected in this mock demo.") } label: { optionRow(title: "Contact Study Team", icon: "envelope") }
                     .buttonStyle(.plain)
+                NavigationLink { ProfileSettingsView() } label: { optionRow(title: "Settings", icon: "gearshape") }
+                    .buttonStyle(.plain)
                 Button("Log Out", role: .destructive) { session.signOut() }
                     .frame(maxWidth: .infinity, alignment: .center)
             }
@@ -66,6 +68,68 @@ private struct ProfileInformationView: View {
         }
         .background(AppTheme.background)
         .navigationTitle(title)
+    }
+}
+
+private struct ProfileSettingsView: View {
+    @AppStorage(AppAppearance.storageKey) private var appearanceRawValue = AppAppearance.system.rawValue
+
+    private var selectedAppearance: AppAppearance {
+        AppAppearance(rawValue: appearanceRawValue) ?? .system
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 12) {
+                Text("Appearance")
+                    .font(.headline)
+                    .foregroundStyle(AppTheme.textPrimary)
+                    .padding(.horizontal, 4)
+
+                VStack(spacing: 0) {
+                    ForEach(Array(AppAppearance.allCases.enumerated()), id: \.element.id) { index, option in
+                        Button {
+                            appearanceRawValue = option.rawValue
+                        } label: {
+                            HStack(spacing: 14) {
+                                Image(systemName: option.systemImage)
+                                    .font(.title3)
+                                    .foregroundStyle(AppTheme.primary)
+                                    .frame(width: 28)
+
+                                Text(option.label)
+                                    .font(.body)
+                                    .foregroundStyle(AppTheme.textPrimary)
+
+                                Spacer()
+
+                                if selectedAppearance == option {
+                                    Image(systemName: "checkmark")
+                                        .font(.body.weight(.semibold))
+                                        .foregroundStyle(AppTheme.primary)
+                                }
+                            }
+                            .padding(.horizontal, 16)
+                            .padding(.vertical, 14)
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityAddTraits(selectedAppearance == option ? .isSelected : [])
+
+                        if index < AppAppearance.allCases.count - 1 {
+                            Divider()
+                                .overlay(AppTheme.border)
+                                .padding(.leading, 58)
+                        }
+                    }
+                }
+                .background(AppTheme.surface, in: RoundedRectangle(cornerRadius: 18))
+            }
+            .padding(.horizontal, 24)
+            .padding(.top, 20)
+        }
+        .background(AppTheme.background.ignoresSafeArea())
+        .navigationTitle("Settings")
     }
 }
 
